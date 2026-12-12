@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" maxHeight="500.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.logbook.LogBookController">
+   <children>
+      <StackPane prefHeight="150.0" prefWidth="200.0">
+         <children>
+            <Label alignment="CENTER" text="LogBook">
+               <font>
+                  <Font size="68.0" />
+               </font>
+            </Label>
+         </children>
+      </StackPane>
+      <TableView fx:id="table" maxHeight="400.0" maxWidth="655.0" prefHeight="350.0" prefWidth="655.0">
+        <columns>
+          <TableColumn fx:id="firstNameCol" text="First Name" />
+            <TableColumn fx:id="lastNameCol" text="Last Name" />
+          <TableColumn fx:id="logDateCol" prefWidth="100.0" text="Log Date" />
+            <TableColumn fx:id="meetDateCol" prefWidth="100.0" text="Meet Date" />
+            <TableColumn fx:id="birthdayCol" prefWidth="100.0" text="Birthday" />
+            <TableColumn fx:id="noteCol" prefWidth="100.0" text="Note" />
+            <TableColumn fx:id="logButtonCol" prefWidth="75.0" text="Full log" />
+        </columns>
+          <placeholder>
+              <Label text="Create a log!" textAlignment="CENTER">
+               <font>
+                  <Font size="25.0" />
+               </font></Label>
+          </placeholder>
+      </TableView>
+      <StackPane>
+         <children>
+            <Button fx:id="addLog" mnemonicParsing="false" onAction="#addPerson" prefHeight="25.0" prefWidth="150.0" text="Add">
+               <StackPane.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </StackPane.margin></Button>
+         </children>
+      </StackPane>
+   </children>
+</VBox>

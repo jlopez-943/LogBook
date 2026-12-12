@@ -119,7 +119,6 @@ public class LogEditController
             {
                 if (!category.isEmpty()) { person.addCategory(category, value); }
                 stage.close();
-                System.out.println(person.getCategories());
             }
         });
         cancel.setOnAction(event -> { stage.close(); });
@@ -127,7 +126,7 @@ public class LogEditController
     public void viewCategories()
     {
         Stage stage = new Stage();
-        stage.setTitle("Previewing Categories");
+        stage.setTitle("Preview Categories");
 
         final Label categories = new Label();
         categories.setAlignment(Pos.CENTER);
@@ -155,7 +154,7 @@ public class LogEditController
         box.getChildren().addAll(scroll, close);
         root.getChildren().add(box);
 
-        stage.setScene(new Scene(root, 300, 300));
+        stage.setScene(new Scene(root, 350, 300));
         stage.show();
 
         close.requestFocus();
@@ -168,8 +167,6 @@ public class LogEditController
 
         String firstN = first.getText().trim();
         String lastN = last.getText().trim();
-
-        System.out.println("First: " + firstN + "\nLast: " + lastN);
 
         LocalDate date = LocalDate.now();
         person.setLogDate(date.toString());
@@ -231,8 +228,6 @@ public class LogEditController
         }
 
         person.setNote(note.getText().trim());
-
-        System.out.println(LogData.getList().indexOf(person) + ": " + person.getFirst());
 
         if (firstN.isEmpty() && lastN.isEmpty()) { error.setText("Please set a first or last Name"); }
         else

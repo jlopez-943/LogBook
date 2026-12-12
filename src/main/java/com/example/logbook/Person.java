@@ -18,16 +18,14 @@ public class Person implements Serializable
 
     private String note;
 
-    public Person()
-    {
-        categories = new LinkedHashMap<>();
-    }
+    public Person() { categories = new LinkedHashMap<>(); }
 
     public String getFirst() { return this.firstName; }
     public String getLast() { return this.lastName; }
 
     public int getAge() { return age; }
     public int getKnown() { return known; }
+
     public String getLogDate() { return logDay; }
     public String getMeetDate() { return meetDay; }
     public String getBirthday() { return birthday; }
@@ -41,9 +39,11 @@ public class Person implements Serializable
 
     public void setAge(int age) { this.age = age; }
     public void setKnown(int known) {this.known = known;}
+
     public void setLogDate(String logDay) { this.logDay = logDay; }
     public void setMeetDate(String meetDay) { this.meetDay = meetDay; }
     public void setBirthday(String birthday) { this.birthday = birthday; }
+
     public void setNote(String note) { this.note = note; }
 
     public void addCategory(String category, String value) { categories.put(category, value); }

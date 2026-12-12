@@ -31,6 +31,7 @@ public class LogData
             personList = (ArrayList<Person>) load.readObject();
         }
         else { personList = new ArrayList<>(); }
+        personList.trimToSize();
     }
 
     public static void add(Person p) {  personList.add(p); }

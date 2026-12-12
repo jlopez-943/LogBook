@@ -9,10 +9,8 @@ import java.io.IOException;
 
 public class LogBookApplication extends Application
 {
-    @Override
     public void start(Stage stage) throws IOException
     {
-
         FXMLLoader fxmlLoader = new FXMLLoader(LogBookApplication.class.getResource("logbook.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 800, 500);
         stage.setTitle("LogBook");

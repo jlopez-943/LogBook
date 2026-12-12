@@ -39,9 +39,6 @@ public class LogCreateController
     @FXML
     private Label error;
 
-    @FXML
-    private Button addCategory;
-
     private LogBookController logbook;
     private Stage stage;
     private final Person person = new Person();
@@ -86,7 +83,6 @@ public class LogCreateController
             {
                 person.addCategory(category, value);
                 stage.close();
-                System.out.println(person.getCategories());
             }
         });
         cancel.setOnAction(event -> { stage.close(); });
@@ -94,7 +90,7 @@ public class LogCreateController
     public void viewCategories()
     {
         Stage stage = new Stage();
-        stage.setTitle("Previewing Categories");
+        stage.setTitle("Preview Categories");
 
         final Label categories = new Label();
         categories.setAlignment(Pos.CENTER);
@@ -122,7 +118,7 @@ public class LogCreateController
         box.getChildren().addAll(scroll, close);
         root.getChildren().add(box);
 
-        stage.setScene(new Scene(root, 300, 300));
+        stage.setScene(new Scene(root, 350, 300));
         stage.show();
 
         close.setOnAction(event -> { stage.close(); });
@@ -133,8 +129,6 @@ public class LogCreateController
 
         String firstN = first.getText().trim();
         String lastN = last.getText().trim();
-
-        System.out.println("First: " + firstN + "\nLast: " + lastN);
 
         LocalDate date = LocalDate.now();
         String logDate = date.getYear() + "-" + date.getMonthValue() + "-" + date.getDayOfMonth();
@@ -203,7 +197,6 @@ public class LogCreateController
             person.setLast(lastN);
 
             LogData.add(person);
-            System.out.println(LogData.getList().indexOf(person) + ": " + person.getFirst());
 
             try { LogData.saveList(); }
             catch(IOException e) { throw new RuntimeException(e); }

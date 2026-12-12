@@ -31,9 +31,6 @@ public class LogBookController
     @FXML
     private TableColumn<Person, Button> logButtonCol;
 
-    @FXML
-    private Button addLog;
-
     public void initialize() throws IOException, ClassNotFoundException
     {
         LogData.loadList();
@@ -41,9 +38,6 @@ public class LogBookController
     }
     public void reload() throws IOException, ClassNotFoundException
     {
-        // Hardcode test
-        // LogData.test();
-
         table.getItems().clear();
 
         for (Person p : LogData.getList()) { table.getItems().add(p); }
@@ -103,7 +97,7 @@ public class LogBookController
         logController.loadLog();
 
         Stage s = new Stage();
-        s.setTitle("Add Log");
+        s.setTitle("View Log");
         s.setScene(scene);
         s.setResizable(false);
         s.show();

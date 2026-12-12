@@ -39,7 +39,7 @@
       </TableView>
       <StackPane>
          <children>
-            <Button fx:id="addLog" mnemonicParsing="false" onAction="#addPerson" prefHeight="25.0" prefWidth="150.0" text="Add">
+            <Button mnemonicParsing="false" onAction="#addPerson" prefHeight="25.0" prefWidth="150.0" text="Add">
                <StackPane.margin>
                   <Insets bottom="10.0" top="10.0" />
                </StackPane.margin></Button>
